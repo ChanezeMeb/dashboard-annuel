@@ -2,7 +2,8 @@
 
 Un tableau de bord personnel : semaine, journée, listes, objectifs, argent, photos.
 Site statique (HTML, CSS, JavaScript, sans étape de build) posé sur une base Supabase.
-Les données ne transitent qu'entre le navigateur et le projet Supabase.
+Les données ne transitent qu'entre le navigateur et le projet Supabase, et la page
+ne contacte aucun autre serveur : les polices sont hébergées avec le site.
 
 Le titre affiche l'année en cours automatiquement : rien à modifier au passage d'une année.
 
@@ -49,6 +50,7 @@ rôle anonyme n'a aucun droit, et les inscriptions sont fermées.
 | `config.js` | L'adresse et la clé publique du projet |
 | `schema.sql` | Table, règles d'accès et espace photos |
 | `supabase.js` | Bibliothèque supabase-js 2.120.0 (licence MIT) |
+| `polices/` | Figtree, Gloock et Caveat, hébergées ici (licence SIL OFL) |
 
 La page récupère ses services via `window.monApp.service('base' | 'photos' | 'telechargement')`,
 défini en bas de `adaptateur.js`.

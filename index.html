@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><title>Mon année</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="theme-color" content="#ff9dbd">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;500;600;700&family=Gloock&display=swap">
+<link rel="stylesheet" href="polices/polices.css">
 <style>
 /* Quatre ambiances, choisies en bas de page (data-amb), indépendantes du thème de l'appareil */
 :root{color-scheme:light;--bg:#ffd3e0;--ink:#4a0f2b;--soft:#86405f;--card:#fffafc;--champ:#fff;--red:#d92b3a;--vif:#c21f31;--rose:#ff9dbd;--jaune:#ffe27a;--lilas:#dccbff;--vert:#bfe3bd;--line:#f1bfd0;--barre:#4a0f2b;--surbarre:#ffdbe6;--btn:#4a0f2b;--surbtn:#fff;--ph:#a5657f;--voile:#fffc;--sol:#2f7a4b}
@@ -22,6 +22,8 @@ input[type=text],textarea,select{width:100%;min-height:44px;padding:10px 12px;bo
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.add{display:flex;gap:8px;margin-block:12px}.add input{flex:1}
 .n{color:var(--soft);margin:6px 0 0;font-size:15px}
 ul{list-style:none;margin:0;padding:0}[hidden]{display:none!important}
+/* Téléphone : tout un cran plus petit. Les champs restent à 16px, sinon iOS zoome au focus. */
+@media(max-width:480px){body{font-size:15px}h2{font-size:clamp(22px,5.6vw,27px)}h3{font-size:18px}.n{font-size:14px}input[type=text],textarea,select{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -31,6 +33,7 @@ header .w{position:relative;height:100%;display:flex;flex-direction:column;justi
 header h1{font-size:clamp(38px,7vw,68px)}header p{margin:8px 0 0;font-size:18px;max-width:52%}
 header svg{position:absolute;right:max(-10px,calc(50% - 640px));bottom:0;height:112%}
 @media(max-width:700px){header{height:190px}header h1{max-width:200px;font-size:38px}header p{max-width:170px;font-size:16px;line-height:1.3}header svg{right:-96px;height:100%}.sem h2{flex-basis:100%}}
+@media(max-width:480px){header h1{font-size:33px}header p{font-size:15px}}
 nav{position:sticky;top:0;z-index:5;background:var(--barre)}nav .w{display:flex;gap:2px;padding-block:8px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:1 0 auto;max-width:170px;text-align:center;padding:10px 9px;border-radius:22px;color:var(--surbarre);text-decoration:none;font-weight:600}
 @media(max-width:480px){nav .w{padding-inline:8px}nav a{font-size:14px;padding-inline:7px;line-height:24px}}
@@ -101,11 +104,11 @@ dialog form{display:grid;gap:14px;margin-top:12px}dialog label,dialog legend{fon
 #idee{font:400 clamp(26px,4vw,38px)/1.12 Gloock,serif;margin:0;min-height:2.3em}#pause .n{color:#fff}#pause input,#pause select{border-color:transparent;color:var(--ink)}
 </style>
 <section class="w">
-<div class="sem"><h2 id="titre"></h2><span class="lt" id="lettre"></span><button class="b c i" data-a="sem" data-v="-1" aria-label="Semaine précédente">‹</button><button class="b c" data-a="sem" data-v="0">Aujourd’hui</button><button class="b c i" data-a="sem" data-v="1" aria-label="Semaine suivante">›</button></div>
+<div class="sem"><h2 id="titre"></h2><span class="lt" id="lettre"></span><button class="b c i" data-a="sem" data-v="-1" aria-label="Semaine précédente">‹</button><button class="b c" data-a="sem" data-v="0">Aujourd’hui</button><button class="b c i" data-a="sem" data-v="1" aria-label="Semaine suivante">›</button><button class="b c" id="bvue" data-a="vue"></button></div>
 <div id="bande"></div>
 <div id="cal"><div id="jseul"></div><div id="jt"></div><div id="grille"><div id="hs"></div><div id="cols"></div></div></div>
 <p class="n" id="aide"></p>
-<div class="row" style="margin-top:12px"><button class="b c" id="bvue" data-a="vue"></button><button class="b c" id="bnuit" data-a="nuits"></button><button class="b c" data-a="copie" data-v="7">Reprendre la semaine d’avant</button><button class="b c" id="cop14" data-a="copie" data-v="14"></button></div>
+<div class="row" style="margin-top:12px"><button class="b c" id="bnuit" data-a="nuits"></button><button class="b c" data-a="copie" data-v="7">Reprendre la semaine d’avant</button><button class="b c" id="cop14" data-a="copie" data-v="14"></button></div>
 <details id="ab"><summary>Semaines A et B, garde alternée</summary><div class="card"><div id="gd"></div></div></details>
 </section>
 <section class="w" style="padding-top:8px"><h2>On mange quoi ?</h2>
@@ -135,7 +138,8 @@ dialog form{display:grid;gap:14px;margin-top:12px}dialog label,dialog legend{fon
 #mur figcaption{position:absolute;bottom:10px;left:-3px;max-width:92%;background:#fffdf4;color:#4a0f2b;padding:3px 14px;font:600 23px/1.1 Caveat,cursive;transform:rotate(-3deg);box-shadow:0 2px 5px #0003;overflow-wrap:anywhere}
 #mur .t{position:absolute;inset:0;border:0;background:none;border-radius:20px;width:100%}#mur .choisi{outline:4px solid var(--vif);outline-offset:2px}
 #outils{position:sticky;top:68px;z-index:3;margin-top:12px;padding:10px;border:2px solid var(--vif)}#outils input{flex:1 1 180px;width:auto}
-#buts li{display:block;padding-block:8px}#buts .l{display:flex;align-items:center}#buts select{width:auto;min-height:44px;border:0;border-radius:22px;font-weight:600;padding:6px 10px}#buts .g{display:flex;align-items:center;gap:12px}#buts input[type=range]{width:100%;height:32px;accent-color:var(--red)}#buts output{font:400 24px Gloock,serif;padding-inline:8px}
+#buts li{display:block;padding-block:8px}#buts .l{display:flex;align-items:center}#buts select{width:auto;flex:none;min-height:44px;border:0;border-radius:22px;font-weight:600;padding:6px 10px}#buts .g{display:flex;align-items:center;gap:12px}#buts input[type=range]{flex:1 1 80px;width:auto;min-width:0;height:32px;accent-color:var(--red)}#buts output{flex:none;font:400 24px Gloock,serif;padding-inline:8px}
+@media(max-width:480px){#buts .g{gap:8px}#buts select{padding:6px 8px}#buts output{font-size:20px;padding-inline:4px}}
 .photo{display:inline-flex;align-items:center;position:relative}.photo input{position:absolute;inset:0;opacity:0;cursor:pointer}.photo:focus-within{outline:3px solid var(--red)}
 </style>
 <section class="w"><h2>Mon mood board</h2>
@@ -197,7 +201,7 @@ const ajoute=(c,o)=>ecrire(c+'/'+nid(),r=>r.set({...o,at:Date.now()}));
 // blocs   : { w: lundi, j, a, b, t, c, n } propres à une semaine ; avec o = 'modele_jour', c'est une exception (x : retiré)
 const KAT=[['Travail','var(--lilas)'],['Trajet','var(--jaune)'],['Sport','var(--vert)'],['Famille','var(--rose)'],['École 42','color-mix(in srgb,var(--jaune) 45%,var(--vert))'],['Maison','color-mix(in srgb,var(--rose) 50%,var(--jaune))'],['Rendez-vous','color-mix(in srgb,var(--rose) 50%,var(--lilas))'],['Pour moi','color-mix(in srgb,var(--lilas) 50%,var(--vert))']];
 const tk=c=>(KAT.find(x=>x[0]===c)||KAT[0])[1],hm=m=>Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):''),inp=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),min=v=>{const[h,m]=v.split(':').map(Number);return h*60+m};
-let G={inv:0,A:[0,0,0,0,0,0,0],B:[0,0,0,0,0,0,0]},gOk=false,blocs=[],blocsOk=false,sel=null,vue=1,nuit=false,tire=null,ed=null;
+let G={inv:0,A:[0,0,0,0,0,0,0],B:[0,0,0,0,0,0,0]},gOk=false,blocs=[],blocsOk=false,sel=null,vue=localStorage.getItem('vue')==='7'?7:1,nuit=false,tire=null,ed=null;
 const jnum=k=>{const[a,m,j]=k.split('-').map(Number);return Date.UTC(a,m-1,j)/864e5},lettre=w=>(((jnum(w)-jnum('2026-12-28'))/7+(G.inv?1:0))%2+2)%2?'B':'A',garde=(w,j)=>!!G[lettre(w)][j];
 const REP={A:'Toutes les semaines A',B:'Toutes les semaines B',T:'Toutes les semaines'};
 const occ=(w,bs)=>{const L=lettre(w),o=[];for(const m of D.modeles)if(m.r==='T'||m.r===L)for(const j of m.js||[]){const key=m.id+'_'+j,e=bs.find(x=>x.o===key);if(e?.x)continue;o.push({...m,...(e||{}),j:e?e.j:j,j0:j,key,mid:m.id,r:m.r})}
@@ -379,7 +383,7 @@ const A={
  async opsup(_,{i}){const x=ops.find(y=>y.id===i);if(!x)return;const{id,...o}=x;if(modif?.i===i)finModif();if(await ecrire('argent/'+i,r=>r.delete()))toast('Supprimé.',()=>ecrire('argent/'+i,r=>r.set(o)))},
  async poser(){if(!opsOk)return;const m=mois,d=jm(),n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),l=manquants();await Promise.all(l.map(x=>ecrire('argent/'+m+'_'+x.id,r=>r.set({ym:m,d:m+'-'+String(Math.min(x.j,n)).padStart(2,'0'),s:x.s,m:x.m,t:x.t,c:x.c,at:Date.now()}))));toast('Ajouté au mois.',()=>l.forEach(x=>ecrire('argent/'+m+'_'+x.id,r=>r.delete())))},
  plus(){const u=suite;$('toast').hidden=true;u?.()},
- vue(){vue=vue===1?7:1;dessineCal()},nuits(){nuit=!nuit;dessineCal()},ferme(){$('dlg').close()},
+ vue(){vue=vue===1?7:1;try{localStorage.setItem('vue',vue)}catch{}dessineCal()},nuits(){nuit=!nuit;dessineCal()},ferme(){$('dlg').close()},
  ouvre(v){jour=+v;if(innerWidth<640)vue=1;dessineSemaine()},
  modifier(){const x=lui();if(x)ouvreDlg(x)},
  async double(){const x=lui();if(!x||!pret())return;const d=x.b-x.a,a=x.b+d<=1440?x.b:x.a,id=nid();sel=id;if(!await faire([['blocs/'+id,val({...x,a,b:a+d},sem)]],'Copie ajoutée, glisse-la où tu veux.'))sel=null},
